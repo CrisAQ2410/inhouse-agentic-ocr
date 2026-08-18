@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv/
+venv/
+env/
+
+# All Sample Test Documents & PDF Files
+1/
+2/
+3/
+CERT-CATALOGUE/
+VBPL1/
+VBPL2/
+outputs/
+benchmark_dataset/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

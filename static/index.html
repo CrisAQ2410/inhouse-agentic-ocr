@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LlamaParse Studio — In-House Agentic OCR & Document AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Marked.js for Markdown Rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- Highlight.js for Syntax Highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">
+            <i data-lucide="layers"></i>
+          </div>
+          <span class="brand-name">LlamaParse</span>
+          <span class="version-tag">In-House</span>
+        </div>
+      </div>
+
+      <div class="workspace-card">
+        <div class="workspace-avatar">DE</div>
+        <div class="workspace-info">
+          <div class="workspace-title">Default</div>
+          <div class="workspace-plan">Local Agentic v3.0</div>
+        </div>
+        <i data-lucide="chevrons-up-down" class="workspace-chevron"></i>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item"><i data-lucide="home"></i><span>Home</span></a>
+        <a href="#" class="nav-item active"><i data-lucide="file-text"></i><span>Parse</span></a>
+        <a href="#" class="nav-item"><i data-lucide="sparkles"></i><span>Extract</span></a>
+        <a href="#" class="nav-item"><i data-lucide="split"></i><span>Split</span></a>
+        <a href="#" class="nav-item"><i data-lucide="tags"></i><span>Classify</span></a>
+        <a href="#" class="nav-item"><i data-lucide="table"></i><span>Sheets</span></a>
+        <a href="#" class="nav-item"><i data-lucide="shield-check"></i><span>Verify</span><span class="badge">Preview</span></a>
+        <a href="#" class="nav-item"><i data-lucide="bot"></i><span>Agents</span><span class="badge beta">Beta</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="usage-card">
+          <div class="usage-header">
+            <span>Local Engine Usage</span>
+            <a href="#" class="upgrade-link">Unlimited</a>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+          <div class="usage-count">100% Free & Offline</div>
+        </div>
+
+        <div class="footer-links">
+          <a href="#" class="nav-item"><i data-lucide="book-open"></i><span>Documentation</span></a>
+          <a href="#" class="nav-item"><i data-lucide="key"></i><span>API Keys</span></a>
+          <a href="#" class="nav-item"><i data-lucide="credit-card"></i><span>Billing</span></a>
+          <a href="#" class="nav-item"><i data-lucide="settings"></i><span>Settings</span></a>
+        </div>
+
+        <div class="user-profile">
+          <div class="user-avatar">QU</div>
+          <div class="user-info">
+            <div class="user-name">Quốc Chu Anh</div>
+            <div class="user-email">quoc@inhouse.ai</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN STUDIO CONTENT -->
+    <main class="main-content">
+      <!-- TOP HEADER BAR -->
+      <header class="top-header">
+        <div class="header-left">
+          <div class="breadcrumb">
+            <span class="breadcrumb-item">Parse</span>
+            <i data-lucide="chevron-right" class="crumb-sep"></i>
+            <span class="breadcrumb-current" id="currentDocName">230504-giay-chung-nhan-iso-9001.pdf</span>
+          </div>
+
+          <div class="engine-toggle-wrap">
+            <label class="engine-label">Engine:</label>
+            <select id="engineSelect" class="engine-select">
+              <option value="inhouse" selected>⚡ In-House Agentic OCR v3.0 (Local)</option>
+              <option value="llamaparse">☁️ LlamaParse Cloud API</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="status-pill success" id="statusBadge">
+            <span class="status-dot"></span>
+            <span id="statusText">SUCCESS</span>
+          </div>
+          <button class="header-btn" id="btnOpenSamples"><i data-lucide="folder-open"></i><span>Mẫu PDF có sẵn</span></button>
+          <button class="header-btn primary" id="btnUploadModal"><i data-lucide="upload-cloud"></i><span>Upload File Mới</span></button>
+          <a href="/docs" target="_blank" class="header-link">Docs</a>
+          <a href="#" class="header-link">Configs</a>
+          <a href="#" class="header-link">History</a>
+          <a href="#" class="header-link">Feedback</a>
+        </div>
+      </header>
+
+      <!-- STUDIO TOOLBAR -->
+      <div class="studio-toolbar">
+        <!-- Left Toolbar (PDF Page Controls) -->
+        <div class="toolbar-left">
+          <div class="page-nav">
+            <button class="tool-btn" id="btnPrevPage"><i data-lucide="chevron-left"></i></button>
+            <span class="page-indicator"><input type="number" id="pageInput" value="1" min="1"> of <span id="totalPages">2</span></span>
+            <button class="tool-btn" id="btnNextPage"><i data-lucide="chevron-right"></i></button>
+          </div>
+          <div class="zoom-controls">
+            <button class="tool-btn" id="btnZoomOut"><i data-lucide="minus"></i></button>
+            <span class="zoom-level" id="zoomLevel">100%</span>
+            <button class="tool-btn" id="btnZoomIn"><i data-lucide="plus"></i></button>
+            <button class="tool-btn" id="btnZoomReset" title="Reset Zoom"><i data-lucide="maximize-2"></i></button>
+            <button class="tool-btn" id="btnRotate" title="Xoay trang"><i data-lucide="rotate-cw"></i></button>
+          </div>
+          <div class="file-badge">
+            <i data-lucide="file"></i>
+            <span id="toolbarDocName">230504-giay-chung-nhan-iso-9001.pdf</span>
+          </div>
+        </div>
+
+        <!-- Right Toolbar (Extraction Views & Actions) -->
+        <div class="toolbar-right">
+          <div class="mode-tabs">
+            <button class="mode-tab" data-mode="build"><i data-lucide="hammer"></i> Build</button>
+            <button class="mode-tab active" data-mode="results"><i data-lucide="align-left"></i> Results</button>
+            <button class="mode-tab" data-mode="code"><i data-lucide="code"></i> Code</button>
+          </div>
+
+          <div class="format-pills">
+            <button class="format-pill active" data-format="markdown"><i data-lucide="file-text"></i> Markdown</button>
+            <button class="format-pill" data-format="text"><i data-lucide="type"></i> T</button>
+            <button class="format-pill" data-format="json"><i data-lucide="braces"></i> {}</button>
+            <button class="format-pill" data-format="tables"><i data-lucide="table"></i> Tables</button>
+          </div>
+
+          <div class="view-actions">
+            <button class="tool-btn" id="btnCopyResult" title="Copy to Clipboard"><i data-lucide="copy"></i></button>
+            <button class="tool-btn" id="btnDownloadMd" title="Tải Markdown (.md)"><i data-lucide="download"></i></button>
+            <button class="tool-btn" id="btnDownloadJson" title="Tải JSON (.json)"><i data-lucide="file-json"></i></button>
+            <button class="tool-btn" id="btnToggleFullscreen" title="Toàn màn hình"><i data-lucide="expand"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDIO DUAL-PANE WORKSPACE -->
+      <div class="studio-workspace">
+        <!-- LEFT PANE: PDF / IMAGE VIEWER -->
+        <div class="pane-left">
+          <!-- Page Thumbnails Strip -->
+          <div class="thumbnails-sidebar" id="thumbnailsSidebar">
+            <!-- Dynamic thumbnails injected here -->
+          </div>
+
+          <div class="viewer-container" id="viewerContainer">
+            <div class="pdf-canvas-wrap" id="canvasWrap">
+              <img id="pdfPageImage" src="" alt="Trang tài liệu" class="pdf-page-img">
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANE: EXTRACTION RESULTS STUDIO -->
+        <div class="pane-right">
+          <div class="result-container" id="resultContainer">
+            <div id="loadingOverlay" class="loading-overlay">
+              <div class="spinner"></div>
+              <span id="loadingText">Đang bóc tách tài liệu...</span>
+            </div>
+
+            <!-- View A: Rendered Markdown -->
+            <div class="result-view active" id="viewMarkdown">
+              <div class="markdown-body" id="markdownOutput">
+                <!-- Dynamic Content Injected Here -->
+              </div>
+            </div>
+
+            <!-- View B: Raw Plaintext -->
+            <div class="result-view" id="viewText">
+              <pre class="raw-text-block" id="textOutput"></pre>
+            </div>
+
+            <!-- View C: Structured JSON -->
+            <div class="result-view" id="viewJson">
+              <pre><code class="language-json" id="jsonOutput"></code></pre>
+            </div>
+
+            <!-- View D: Tables Only View -->
+            <div class="result-view" id="viewTables">
+              <div class="tables-view-wrap" id="tablesOutput"></div>
+            </div>
+
+            <!-- View E: Raw Markdown Code -->
+            <div class="result-view" id="viewCode">
+              <pre><code class="language-markdown" id="codeOutput"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM ACTION BAR -->
+      <footer class="bottom-bar">
+        <div class="bottom-left">
+          <span class="cost-tag"><i data-lucide="cpu"></i> Engine: <strong id="bottomEngineName">In-House Agentic OCR v3.0</strong></span>
+          <span class="sep">•</span>
+          <span class="duration-tag"><i data-lucide="clock"></i> Thời gian: <strong id="parseDuration">0.00s</strong> (<span id="secPerPage">0.00s/trang</span>)</span>
+          <span class="sep">•</span>
+          <span class="tables-tag"><i data-lucide="table"></i> Bảng phát hiện: <strong id="tableCountBadge">0</strong></span>
+        </div>
+
+        <div class="bottom-right">
+          <button class="action-btn secondary" id="btnStartOver">Start over</button>
+          <button class="action-btn secondary" id="btnSaveConfig">Save config</button>
+          <button class="action-btn primary" id="btnRunAgain"><i data-lucide="play"></i> Run again</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- UPLOAD MODAL -->
+  <div class="modal-backdrop" id="uploadModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i data-lucide="upload-cloud"></i> Upload Tài Liệu Bóc Tách</h3>
+        <button class="modal-close" id="btnCloseUploadModal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.webp" hidden>
+          <div class="dropzone-icon"><i data-lucide="file-up"></i></div>
+          <div class="dropzone-title">Kéo & thả file PDF hoặc Ảnh vào đây</div>
+          <div class="dropzone-subtitle">hoặc nhấn để duyệt file từ máy tính (Hỗ trợ PDF, PNG, JPG)</div>
+          <div class="dropzone-limit">Không giới hạn kích thước • 100% bảo mật nội bộ</div>
+        </div>
+
+        <div class="upload-options">
+          <div class="option-row">
+            <label>Phạm vi trang cần parse:</label>
+            <input type="text" id="pageRangeInput" class="text-input" value="1-2" placeholder="vd: 1-2, 1-5, all">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAMPLES MODAL -->
+  <div class="modal-backdrop" id="samplesModal">
+    <div class="modal-card modal-large">
+      <div class="modal-header">
+        <h3><i data-lucide="folder-open"></i> Chọn Mẫu Tài Liệu Có Sẵn Trong Dự Án</h3>
+        <button class="modal-close" id="btnCloseSamplesModal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="samples-grid" id="samplesGrid">
+          <!-- Dynamic Samples Injected Here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
